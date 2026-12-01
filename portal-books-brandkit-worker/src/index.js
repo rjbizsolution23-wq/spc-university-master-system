@@ -2394,7 +2394,7 @@ const PURE_TRUSTGPT_CHATBOT_ONLY_HTML = `
       var r = await fetch("/api/concierge/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: q, history: hist.slice(-6) })
+        body: JSON.stringify({ question: q, history: hist.slice(-6) })
       });
       var j = await r.json();
       var answer = j.reply || j.error || "Please try your question again.";
