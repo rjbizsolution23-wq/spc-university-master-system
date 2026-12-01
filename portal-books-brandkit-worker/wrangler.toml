@@ -50,20 +50,16 @@ zone_id = "3dc512ef137d5fe0cbe6063223536984"
 pattern = "spcuniversity.com/download*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
 
-# REVERTED TO ORIGINAL 21-DAYS-AGO APPEARANCE (2026-12-01):
-# The 4 wildcard HTMLRewriter overlay routes below were intentionally detached so
-# spcuniversity.com (106.0.62.102) and member.spcuniversity.com (208.109.215.160)
-# serve their 100% unmodified native origin UI. Full overlay reference is archived on
-# Git branch `archive/full-edge-overlay-v1` and tag `v1.1-full-overlay-reference`.
-#
-# [[routes]]
-# pattern = "spcuniversity.com/*"
-# zone_id = "3dc512ef137d5fe0cbe6063223536984"
-#
-# [[routes]]
-# pattern = "www.spcuniversity.com/*"
-# zone_id = "3dc512ef137d5fe0cbe6063223536984"
-#
+# Main Website Chatbot-Only Routes (Zero changes to WordPress colors, CSS, layout, or design — injects ONLY the floating TrustGPT Chatbot Widget):
+[[routes]]
+pattern = "spcuniversity.com/*"
+zone_id = "3dc512ef137d5fe0cbe6063223536984"
+
+[[routes]]
+pattern = "www.spcuniversity.com/*"
+zone_id = "3dc512ef137d5fe0cbe6063223536984"
+
+# Member Area (208.109.215.160) stays 100% untouched (no wildcard overlay routes attached):
 # [[routes]]
 # pattern = "member.spcuniversity.com/*"
 # zone_id = "3dc512ef137d5fe0cbe6063223536984"

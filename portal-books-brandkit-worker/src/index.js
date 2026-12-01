@@ -2112,7 +2112,316 @@ export default {
       return withPublicHeaders(await env.ASSETS.fetch(new Request(new URL("/", request.url), request)), authCheck.token);
     }
 
-    // 4. Main WordPress Site (spcuniversity.com / www.spcuniversity.com): Pass through to origin & apply Official Brand Kit + SEO/SGE/AIO/AEO + Knowledge Concierge Chatbot
+const PURE_TRUSTGPT_CHATBOT_ONLY_HTML = `
+<style id="spcu-trustgpt-chatbot-only-css">
+  #spcu-concierge-launcher,
+  #spcu-concierge-panel,
+  #spcu-concierge-panel * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  #spcu-concierge-launcher {
+    position: fixed !important;
+    right: 18px !important;
+    bottom: 18px !important;
+    z-index: 99999 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: #E8F0FB !important;
+    border: 2px solid #4A5F82 !important;
+    color: #4A5F82 !important;
+    padding: 9px 16px 9px 10px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 10px 30px rgba(74, 95, 130, 0.24) !important;
+    cursor: pointer !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+    line-height: 1.2 !important;
+  }
+  #spcu-concierge-launcher:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 14px 36px rgba(74, 95, 130, 0.32) !important;
+  }
+  #spcu-concierge-launcher img {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #4A5F82 !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  #spcu-concierge-panel {
+    position: fixed !important;
+    right: 18px !important;
+    bottom: 82px !important;
+    width: 400px !important;
+    max-width: calc(100vw - 24px) !important;
+    height: 560px !important;
+    max-height: calc(100vh - 108px) !important;
+    background: #ffffff !important;
+    border: 1.5px solid #c5d6ee !important;
+    border-radius: 16px !important;
+    box-shadow: 0 22px 60px rgba(74, 95, 130, 0.28) !important;
+    z-index: 99999 !important;
+    display: none !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    color: #4A5F82 !important;
+  }
+  #spcu-concierge-panel.open {
+    display: flex !important;
+  }
+  #spcu-concierge-panel .spcu-cb-head {
+    background: #E8F0FB !important;
+    border-bottom: 1.5px solid #c5d6ee !important;
+    padding: 12px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  #spcu-concierge-panel .spcu-cb-close {
+    background: #ffffff !important;
+    border: 1px solid #c5d6ee !important;
+    color: #4A5F82 !important;
+    border-radius: 8px !important;
+    padding: 5px 10px !important;
+    cursor: pointer !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+  }
+  #spcu-concierge-panel .spcu-cb-close:hover {
+    background: #dbe7f9 !important;
+  }
+  #spcu-concierge-panel .spcu-cb-feed {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    background: #f8fafd !important;
+  }
+  #spcu-concierge-panel .spcu-cb-msg {
+    padding: 11px 13px !important;
+    border-radius: 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    word-break: break-word !important;
+  }
+  #spcu-concierge-panel .spcu-cb-msg.bot {
+    background: #ffffff !important;
+    border: 1px solid #c5d6ee !important;
+    border-left: 3.5px solid #4A5F82 !important;
+    color: #4A5F82 !important;
+    align-self: flex-start !important;
+    max-width: 94% !important;
+  }
+  #spcu-concierge-panel .spcu-cb-msg.usr {
+    background: #E8F0FB !important;
+    border: 1px solid #4A5F82 !important;
+    color: #2c3e5e !important;
+    font-weight: 600 !important;
+    align-self: flex-end !important;
+    max-width: 86% !important;
+  }
+  #spcu-concierge-panel .spcu-cb-chips {
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    padding: 8px 12px !important;
+    background: #E8F0FB !important;
+    border-top: 1px solid #c5d6ee !important;
+    scrollbar-width: none !important;
+  }
+  #spcu-concierge-panel .spcu-cb-chips::-webkit-scrollbar { display: none !important; }
+  #spcu-concierge-panel button.spcu-cb-chip {
+    flex-shrink: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #c5d6ee !important;
+    color: #4A5F82 !important;
+    border-radius: 999px !important;
+    padding: 5px 11px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    line-height: 1.3 !important;
+  }
+  #spcu-concierge-panel button.spcu-cb-chip:hover {
+    background: #dbe7f9 !important;
+    border-color: #4A5F82 !important;
+  }
+  #spcu-concierge-panel .spcu-cb-foot {
+    padding: 10px 12px !important;
+    background: #ffffff !important;
+    border-top: 1px solid #c5d6ee !important;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  #spcu-concierge-panel input.spcu-cb-input {
+    flex: 1 !important;
+    background: #E8F0FB !important;
+    border: 1px solid #c5d6ee !important;
+    color: #4A5F82 !important;
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+    font-size: 14px !important;
+    outline: none !important;
+    margin: 0 !important;
+    height: auto !important;
+  }
+  #spcu-concierge-panel input.spcu-cb-input:focus {
+    border-color: #4A5F82 !important;
+  }
+  #spcu-concierge-panel button.spcu-cb-send {
+    background: #4A5F82 !important;
+    color: #ffffff !important;
+    border: 1px solid #4A5F82 !important;
+    border-radius: 10px !important;
+    padding: 9px 15px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+  }
+  #spcu-concierge-panel button.spcu-cb-send:hover {
+    background: #364866 !important;
+  }
+  @media (max-width: 720px) {
+    #spcu-concierge-panel {
+      right: 8px !important;
+      left: 8px !important;
+      bottom: 72px !important;
+      width: auto !important;
+      max-width: none !important;
+      height: 74vh !important;
+    }
+    #spcu-concierge-launcher {
+      right: 10px !important;
+      bottom: 10px !important;
+      padding: 7px 12px 7px 9px !important;
+      max-width: calc(100vw - 20px) !important;
+    }
+  }
+</style>
+
+<div id="spcu-concierge-launcher" onclick="window.toggleSpcuConcierge && window.toggleSpcuConcierge()" role="button" tabindex="0" aria-label="Open TrustGPT Knowledge Base Chatbot">
+  <img src="https://spcuniversity.com/brand-kit/images/icon-atlas.png" alt="TrustGPT">
+  <div>
+    <div style="font-size:9.5px;letter-spacing:0.12em;color:#4A5F82;font-weight:800;text-transform:uppercase">TRUSTGPT · 2,260 PASSAGES</div>
+    <div style="font-size:13px;font-weight:800;color:#2c3e5e">Ask TrustGPT AI</div>
+  </div>
+</div>
+
+<div id="spcu-concierge-panel" aria-label="SPC University TrustGPT Chatbot">
+  <div class="spcu-cb-head">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="https://spcuniversity.com/brand-kit/images/icon-atlas.png" alt="TrustGPT" style="width:34px;height:34px;border-radius:50%;border:1.5px solid #4A5F82;margin:0;display:block">
+      <div>
+        <div style="font-size:9.5px;letter-spacing:0.12em;color:#4A5F82;font-weight:800;text-transform:uppercase">SPC UNIVERSITY · TRUSTGPT AI</div>
+        <div style="font-size:14px;color:#2c3e5e;font-weight:800">TrustGPT Knowledge Base Concierge</div>
+      </div>
+    </div>
+    <button type="button" class="spcu-cb-close" onclick="window.toggleSpcuConcierge && window.toggleSpcuConcierge(false)" aria-label="Close TrustGPT Chatbot">✕</button>
+  </div>
+  <div id="spcu-cb-feed" class="spcu-cb-feed">
+    <div class="spcu-cb-msg bot">
+      Welcome to <strong>SPC University — TrustGPT</strong>. Ask any question about Common-Law Pure Trusts, the 10 Layers of Asset Protection, UTC § 1013 Trust Banking, Constitutional Rights, or how to enroll in SPC University.
+    </div>
+  </div>
+  <div class="spcu-cb-chips">
+    <button type="button" class="spcu-cb-chip" onclick="window.askSpcuConciergePreset && window.askSpcuConciergePreset('What does Foundations Before Remedies mean in SPC University?')">Foundations Before Remedies?</button>
+    <button type="button" class="spcu-cb-chip" onclick="window.askSpcuConciergePreset && window.askSpcuConciergePreset('Explain the 10 Layers of Trust Architecture.')">10 Layers of Trust?</button>
+    <button type="button" class="spcu-cb-chip" onclick="window.askSpcuConciergePreset && window.askSpcuConciergePreset('How does the Bank Packet and UTC Section 1013 work?')">Bank Packet &amp; UTC § 1013?</button>
+    <button type="button" class="spcu-cb-chip" onclick="window.askSpcuConciergePreset && window.askSpcuConciergePreset('How do I enroll and unlock the Member Portal?')">How Do I Enroll?</button>
+  </div>
+  <div class="spcu-cb-foot">
+    <input id="spcu-cb-input" class="spcu-cb-input" type="text" placeholder="Ask TrustGPT about trusts, banking, or enrollment..." onkeydown="if(event.key==='Enter'){window.sendSpcuConciergeMsg && window.sendSpcuConciergeMsg();}">
+    <button id="spcu-cb-send" type="button" class="spcu-cb-send" onclick="window.sendSpcuConciergeMsg && window.sendSpcuConciergeMsg()">Ask →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var hist = [];
+  window.toggleSpcuConcierge = function(force) {
+    var p = document.getElementById("spcu-concierge-panel");
+    if (!p) return;
+    var open = typeof force === "boolean" ? force : !p.classList.contains("open");
+    p.classList.toggle("open", open);
+    if (open) {
+      setTimeout(function(){
+        var inp = document.getElementById("spcu-cb-input");
+        if (inp) inp.focus();
+      }, 120);
+    }
+  };
+  window.askSpcuConciergePreset = function(q) {
+    window.toggleSpcuConcierge(true);
+    var inp = document.getElementById("spcu-cb-input");
+    if (inp) inp.value = q;
+    window.sendSpcuConciergeMsg();
+  };
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  window.sendSpcuConciergeMsg = async function() {
+    var inp = document.getElementById("spcu-cb-input");
+    var feed = document.getElementById("spcu-cb-feed");
+    var btn = document.getElementById("spcu-cb-send");
+    if (!inp || !feed) return;
+    var q = (inp.value || "").trim();
+    if (!q) return;
+    inp.value = "";
+    var uDiv = document.createElement("div");
+    uDiv.className = "spcu-cb-msg usr";
+    uDiv.textContent = q;
+    feed.appendChild(uDiv);
+
+    var bDiv = document.createElement("div");
+    bDiv.className = "spcu-cb-msg bot";
+    bDiv.textContent = "Searching 2,260 SPC University passages...";
+    feed.appendChild(bDiv);
+    feed.scrollTop = feed.scrollHeight;
+    if (btn) btn.disabled = true;
+
+    try {
+      var r = await fetch("/api/concierge/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: q, history: hist.slice(-6) })
+      });
+      var j = await r.json();
+      var answer = j.reply || j.error || "Please try your question again.";
+      hist.push({ role: "user", content: q }, { role: "assistant", content: answer });
+      var srcs = (j.sources || []).slice(0, 4).map(function(s){
+        return "<span style='display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;border-radius:999px;background:#E8F0FB;border:1px solid #c5d6ee;color:#4A5F82;font-size:10.5px;font-weight:700'>" + escHtml(s.id) + " · " + escHtml(s.book) + "</span>";
+      }).join("");
+      bDiv.innerHTML =
+        "<div style='white-space:pre-wrap;color:#4A5F82;font-size:13.5px;line-height:1.58'>" + escHtml(answer) + "</div>" +
+        (srcs ? "<div style='margin-top:8px;padding-top:8px;border-top:1px solid #c5d6ee'>" + srcs + "</div>" : "") +
+        "<div style='margin-top:8px;display:flex;gap:10px;flex-wrap:wrap'>" +
+          "<a href='https://member.spcuniversity.com/login' style='color:#2c3e5e;font-size:11.5px;font-weight:700;text-decoration:underline'>🔒 Member Portal Login ↗</a>" +
+          "<a href='https://spcuniversity.com/please-read-the-rules-carefully/' style='color:#4A5F82;font-size:11.5px;font-weight:700;text-decoration:underline'>🎓 Enroll in SPCU ↗</a>" +
+        "</div>";
+    } catch (e) {
+      bDiv.textContent = "Connection notice: please try again in a moment.";
+    } finally {
+      if (btn) btn.disabled = false;
+      feed.scrollTop = feed.scrollHeight;
+    }
+  };
+})();
+</script>
+`;
+
+    // 4. Main WordPress Site (spcuniversity.com / www.spcuniversity.com):
+    // Pass through 100% unmodified WordPress HTML, colors, fonts, logos, and design — inject ONLY the strictly scoped floating TrustGPT Chatbot Widget before </body>
     if (host === "spcuniversity.com" || host === "www.spcuniversity.com") {
       const originResp = await fetch(request);
       const ct = (originResp.headers.get("content-type") || "").toLowerCase();
@@ -2120,61 +2429,10 @@ export default {
         return originResp;
       }
 
-      const headInjection = buildSeoHeadInjection(url);
       return new HTMLRewriter()
-        .on("head", {
-          element(el) {
-            el.append(headInjection, { html: true });
-          }
-        })
-        .on(".elementor-element-2fcf3a0 p", {
-          element(el) {
-            el.setInnerContent("Primary statutory research, Supreme Court case-law analysis, private trust briefings, and constitutional verification memoranda authored by Yusef El and the SPC University Faculty.");
-          }
-        })
-        .on(".elementor-element-30aaf63 .elementor-icon-box-title span", {
-          element(el) {
-            el.setInnerContent("VI. Business Structuring");
-          }
-        })
-        .on(".elementor-element-30aaf63 .elementor-icon-box-description", {
-          element(el) {
-            el.setInnerContent("Private holding trusts, special-purpose operating entities, and non-recourse commercial governance.");
-          }
-        })
-        .on(".elementor-element-b6d9353 p", {
-          element(el) {
-            el.setInnerContent("SPC University — School of Private Civics · Law • Commerce • Empowerment");
-          }
-        })
-        .on("a.post-author", {
-          element(el) {
-            el.setInnerContent("By Yusef El · Founder, SPC University");
-          }
-        })
-        .on(".elementor-element-68cae3c .elementor-widget-container", {
-          element(el) {
-            el.setInnerContent("By Yusef El · Founder, SPC University");
-          }
-        })
-        .on("img", {
-          element(el) {
-            const src = el.getAttribute("src") || "";
-            if (src.includes("SPC-University-Logo.png")) {
-              el.setAttribute("src", "https://spcuniversity.com/brand-kit/images/logo-compact.png");
-              el.setAttribute("srcset", "");
-              el.setAttribute("alt", "SPC University — School of Private Civics Official Emblem");
-              el.setAttribute("style", "max-height:68px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,212,255,0.35));");
-            }
-            if (!el.getAttribute("alt")) {
-              el.setAttribute("alt", "SPC University — School of Private Civics");
-            }
-          }
-        })
         .on("body", {
           element(el) {
-            el.prepend(BRAND_TOP_RIBBON_HTML, { html: true });
-            el.append(BRAND_FOOTER_SHOWCASE_AND_CHATBOT_HTML, { html: true });
+            el.append(PURE_TRUSTGPT_CHATBOT_ONLY_HTML, { html: true });
           }
         })
         .transform(originResp);
