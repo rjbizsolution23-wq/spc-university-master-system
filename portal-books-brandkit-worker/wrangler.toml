@@ -29,18 +29,45 @@ zone_id = "3dc512ef137d5fe0cbe6063223536984"
 pattern = "brand.spcuniversity.com/*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
 
+# Surgical non-invasive asset/vault routes only (zero WordPress or Member Area visual overlays):
 [[routes]]
-pattern = "spcuniversity.com/*"
+pattern = "spcuniversity.com/brand-kit/*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
 
 [[routes]]
-pattern = "www.spcuniversity.com/*"
+pattern = "spcuniversity.com/books/*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
 
 [[routes]]
-pattern = "member.spcuniversity.com/*"
+pattern = "spcuniversity.com/yusef*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
 
 [[routes]]
-pattern = "members.spcuniversity.com/*"
+pattern = "spcuniversity.com/repo*"
 zone_id = "3dc512ef137d5fe0cbe6063223536984"
+
+[[routes]]
+pattern = "spcuniversity.com/download*"
+zone_id = "3dc512ef137d5fe0cbe6063223536984"
+
+# REVERTED TO ORIGINAL 21-DAYS-AGO APPEARANCE (2026-12-01):
+# The 4 wildcard HTMLRewriter overlay routes below were intentionally detached so
+# spcuniversity.com (106.0.62.102) and member.spcuniversity.com (208.109.215.160)
+# serve their 100% unmodified native origin UI. Full overlay reference is archived on
+# Git branch `archive/full-edge-overlay-v1` and tag `v1.1-full-overlay-reference`.
+#
+# [[routes]]
+# pattern = "spcuniversity.com/*"
+# zone_id = "3dc512ef137d5fe0cbe6063223536984"
+#
+# [[routes]]
+# pattern = "www.spcuniversity.com/*"
+# zone_id = "3dc512ef137d5fe0cbe6063223536984"
+#
+# [[routes]]
+# pattern = "member.spcuniversity.com/*"
+# zone_id = "3dc512ef137d5fe0cbe6063223536984"
+#
+# [[routes]]
+# pattern = "members.spcuniversity.com/*"
+# zone_id = "3dc512ef137d5fe0cbe6063223536984"
