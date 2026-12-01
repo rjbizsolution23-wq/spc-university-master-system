@@ -76,20 +76,126 @@ export default `<!doctype html>
   --font-num: "Space Grotesk", "Inter", monospace;
 }
 body.light-mode {
-  --rj-obsidian: #f1f5f9;
+  --navy: #E8F0FB;
+  --navy-deep: #E8F0FB;
+  --navy-raised: #ffffff;
+  --line: rgba(74, 95, 130, 0.18);
+  --line-strong: rgba(74, 95, 130, 0.30);
+  --rj-obsidian: #E8F0FB;
   --rj-vault: #ffffff;
-  --rj-graphite: #cbd5e1;
-  --rj-panel: #eff6ff;
+  --rj-graphite: #c5d6ee;
+  --rj-panel: #E8F0FB;
   --rj-gold: #b48328;
-  --rj-champagne: #091b33;
+  --rj-champagne: #2c3e5e;
   --rj-bronze: #854d0e;
-  --rj-gold-border: #bfdbfe;
-  --rj-gold-glow: rgba(37, 99, 235, 0.08);
-  --rj-text: #0f172a;
-  --rj-muted: #334155;
-  --rj-subtle: #64748b;
-  --cyan: #0084d1;
-  --chrome: #091b33;
+  --rj-gold-border: #c5d6ee;
+  --rj-gold-glow: rgba(74, 95, 130, 0.10);
+  --rj-text: #4A5F82;
+  --rj-muted: #4A5F82;
+  --rj-subtle: #5c7296;
+  --cyan: #4A5F82;
+  --chrome: #2c3e5e;
+}
+body.light-mode .card:not(.card-hero) h1,
+body.light-mode .card:not(.card-hero) h2,
+body.light-mode .card:not(.card-hero) h3,
+body.light-mode .card:not(.card-hero) strong,
+body.light-mode .card:not(.card-hero) .book-title {
+  color: #2c3e5e !important;
+}
+body.light-mode .card:not(.card-hero),
+body.light-mode .card:not(.card-hero) p,
+body.light-mode .card:not(.card-hero) div,
+body.light-mode .card:not(.card-hero) li {
+  color: #4A5F82;
+}
+body.light-mode .card-hero,
+body.light-mode .card-hero * {
+  color: #e8eef5;
+}
+body.light-mode .card-hero h2 {
+  background: linear-gradient(180deg, #ffffff 10%, #e8eef5 52%, #c8d6e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+body.light-mode .auth-wrap {
+  background: #E8F0FB;
+  color: #4A5F82;
+}
+body.light-mode .auth-card {
+  background: #ffffff;
+  border: 1px solid #c5d6ee;
+  box-shadow: 0 18px 44px rgba(74, 95, 130, 0.14);
+  color: #4A5F82;
+}
+body.light-mode .auth-card h1,
+body.light-mode .auth-card h2,
+body.light-mode .auth-card strong {
+  color: #2c3e5e !important;
+}
+body.light-mode .auth-card p,
+body.light-mode .auth-card div,
+body.light-mode .auth-card label {
+  color: #4A5F82 !important;
+}
+body.light-mode .auth-card > div > div[style*="rgba(4,13,26"],
+body.light-mode .auth-card div[style*="rgba(10,37,68"],
+body.light-mode .auth-card div[style*="rgba(4,13,26"] {
+  background: #E8F0FB !important;
+  border-color: #c5d6ee !important;
+}
+body.light-mode .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #c5d6ee !important;
+  color: #4A5F82 !important;
+  box-shadow: 4px 0 20px rgba(74, 95, 130, 0.08);
+}
+body.light-mode .sidebar .brand-title {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #2c3e5e !important;
+}
+body.light-mode .sidebar .nav-btn {
+  color: #4A5F82 !important;
+}
+body.light-mode .sidebar .nav-btn:hover {
+  background: #E8F0FB !important;
+  color: #2c3e5e !important;
+}
+body.light-mode .sidebar .nav-btn.active {
+  background: #E8F0FB !important;
+  border-color: #4A5F82 !important;
+  color: #2c3e5e !important;
+  font-weight: 700;
+}
+body.light-mode .sidebar .nav-group-label {
+  color: #4A5F82 !important;
+}
+body.light-mode .topbar {
+  background: #E8F0FB !important;
+  border-bottom: 1px solid #c5d6ee !important;
+  color: #4A5F82 !important;
+}
+body.light-mode .mobile-topbar {
+  background: #E8F0FB !important;
+  border-bottom: 1px solid #c5d6ee !important;
+  color: #4A5F82 !important;
+}
+body.light-mode .mobile-topbar-title {
+  color: #2c3e5e !important;
+}
+body.light-mode .mobile-bottom-nav {
+  background: #ffffff !important;
+  border-top: 1px solid #c5d6ee !important;
+}
+body.light-mode .mob-tab-btn {
+  color: #4A5F82 !important;
+}
+body.light-mode .mob-tab-btn.active {
+  color: #2c3e5e !important;
+  background: #E8F0FB !important;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -113,7 +219,7 @@ html, body {
   color: var(--gold);
 }
 body.light-mode .overline {
-  color: #0084d1;
+  color: #4A5F82;
 }
 .seal {
   display: inline-flex;
@@ -176,8 +282,8 @@ body.light-mode .seal.emerald {
   box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
 }
 body.light-mode .sidebar {
-  background: linear-gradient(180deg, #091b33 0%, #051329 100%);
-  color: #e8eef5;
+  background: #ffffff;
+  color: #4A5F82;
 }
 .brand-box {
   display: flex;
@@ -299,8 +405,8 @@ body.light-mode .sidebar {
   flex-wrap: wrap;
 }
 body.light-mode .topbar {
-  background: rgba(255, 255, 255, 0.95);
-  border-bottom: 1px solid #cbd5e1;
+  background: #E8F0FB;
+  border-bottom: 1px solid #c5d6ee;
 }
 .topbar-right {
   display: flex;
@@ -457,9 +563,14 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: 0 0 18px rgba(0, 212, 255, 0.22);
 }
 body.light-mode .btn-ghost {
-  background: #eff6ff;
-  color: #091b33;
-  border-color: #93c5fd;
+  background: #E8F0FB;
+  color: #4A5F82;
+  border-color: #c5d6ee;
+}
+body.light-mode .btn-ghost:hover {
+  background: #dbe7f9;
+  color: #2c3e5e;
+  border-color: #4A5F82;
 }
 .input, .textarea, .select {
   width: 100%;
@@ -474,8 +585,8 @@ body.light-mode .btn-ghost {
 }
 body.light-mode .input, body.light-mode .textarea, body.light-mode .select {
   background: #ffffff;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  border-color: #c5d6ee;
+  color: #4A5F82;
 }
 .input:focus, .textarea:focus, .select:focus {
   border-color: var(--cyan);
@@ -516,7 +627,7 @@ body.light-mode .chat-main {
   align-items: center;
 }
 body.light-mode .tier-bar {
-  background: #eff6ff;
+  background: #E8F0FB;
 }
 .tier-pill {
   padding: 7px 14px;
@@ -531,8 +642,8 @@ body.light-mode .tier-bar {
 }
 body.light-mode .tier-pill {
   background: #ffffff;
-  border-color: #bfdbfe;
-  color: #1e3a8a;
+  border-color: #c5d6ee;
+  color: #4A5F82;
 }
 .tier-pill:hover { color: #ffffff; border-color: var(--cyan); background: rgba(0, 212, 255, 0.16); }
 .tier-pill.active {
@@ -562,9 +673,9 @@ body.light-mode .tier-pill {
   max-width: 82%;
 }
 body.light-mode .msg-user {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #091b33;
+  background: #E8F0FB;
+  border-color: #c5d6ee;
+  color: #4A5F82;
 }
 .msg-assistant {
   background: rgba(4, 13, 26, 0.88);
@@ -572,9 +683,10 @@ body.light-mode .msg-user {
   border-left: 3px solid var(--cyan);
 }
 body.light-mode .msg-assistant {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  border-left: 3px solid #0084d1;
+  background: #E8F0FB;
+  border-color: #c5d6ee;
+  border-left: 3px solid #4A5F82;
+  color: #4A5F82;
 }
 .msg-assistant h1, .msg-assistant h2, .msg-assistant h3 {
   font-family: var(--font-serif);
@@ -621,9 +733,9 @@ body.light-mode .msg-assistant {
   font-weight: 700;
 }
 body.light-mode .src-chip {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #1e3a8a;
+  background: #E8F0FB;
+  border-color: #c5d6ee;
+  color: #4A5F82;
 }
 .chat-composer {
   padding: 14px 16px;
@@ -631,7 +743,7 @@ body.light-mode .src-chip {
   background: rgba(4, 13, 26, 0.82);
 }
 body.light-mode .chat-composer {
-  background: #f8fafc;
+  background: #E8F0FB;
 }
 .prompt-chip {
   display: block;
@@ -648,8 +760,9 @@ body.light-mode .chat-composer {
   transition: all 0.14s ease;
 }
 body.light-mode .prompt-chip {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: #E8F0FB;
+  border-color: #c5d6ee;
+  color: #4A5F82;
 }
 .prompt-chip:hover {
   border-color: var(--cyan);
@@ -822,8 +935,8 @@ body.light-mode .book-card {
     max-width: 100vw;
   }
   body.light-mode .mobile-topbar {
-    background: rgba(9, 27, 51, 0.98);
-    color: #ffffff;
+    background: #E8F0FB;
+    color: #4A5F82;
   }
   .mobile-topbar-left {
     display: flex;
@@ -916,7 +1029,7 @@ body.light-mode .book-card {
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
   }
   body.light-mode .mobile-bottom-nav {
-    background: rgba(9, 27, 51, 0.98);
+    background: #ffffff;
   }
   .mob-tab-btn {
     background: transparent;
@@ -1766,7 +1879,7 @@ window.toggleTheme = function() {
   document.body.classList.toggle("light-mode");
   localStorage.setItem("spcu_theme", document.body.classList.contains("light-mode") ? "light" : "dark");
 };
-if (localStorage.getItem("spcu_theme") === "light") document.body.classList.add("light-mode");
+if (localStorage.getItem("spcu_theme") !== "dark") document.body.classList.add("light-mode");
 
 // ---------- Universal File, PDF, DOCX, Excel, Image OCR & Audio Parser ----------
 async function parseUniversalFile(file) {

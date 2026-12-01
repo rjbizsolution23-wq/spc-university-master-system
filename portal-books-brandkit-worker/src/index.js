@@ -1609,10 +1609,11 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     top: 0;
     z-index: 99990;
     width: 100%;
-    background: linear-gradient(90deg, #040d1a 0%, #051937 50%, #040d1a 100%);
-    border-bottom: 2px solid #ffc107;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72);
+    background: #E8F0FB;
+    border-bottom: 2px solid #4A5F82;
+    box-shadow: 0 6px 20px rgba(74, 95, 130, 0.14);
     padding: 8px 14px;
+    color: #4A5F82;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
   #spcu-member-ai-command-bar.active {
@@ -1631,7 +1632,7 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #ffffff;
+    color: #4A5F82;
     font-family: 'Cinzel', serif;
     font-weight: 800;
     font-size: 13px;
@@ -1640,7 +1641,7 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 1.5px solid #00d4ff;
+    border: 1.5px solid #4A5F82;
   }
   .spcu-mbar-tabs {
     display: flex;
@@ -1660,21 +1661,22 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     letter-spacing: 0.04em;
     text-transform: uppercase;
     cursor: pointer;
-    border: 1px solid rgba(0, 212, 255, 0.48);
-    background: rgba(10, 37, 68, 0.92);
-    color: #ffffff !important;
+    border: 1px solid #c5d6ee;
+    background: #ffffff;
+    color: #4A5F82 !important;
     text-decoration: none !important;
     transition: all 0.16s ease;
     white-space: nowrap;
   }
   .spcu-mbar-btn:hover {
-    border-color: #ffc107;
+    border-color: #4A5F82;
+    background: #dbe7f9;
     transform: translateY(-1px);
   }
   .spcu-mbar-btn.gold {
     background: linear-gradient(135deg, #ffd24d 0%, #ffc107 55%, #c8963e 100%);
     color: #040d1a !important;
-    border-color: #ffe082;
+    border-color: #c8963e;
     font-weight: 800;
   }
   #spcu-member-ai-fab {
@@ -1683,12 +1685,12 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     right: 16px;
     bottom: 16px;
     z-index: 99991;
-    background: linear-gradient(135deg, #061c3c 0%, #040d1a 100%);
-    border: 2px solid #ffc107;
+    background: #E8F0FB;
+    border: 2px solid #4A5F82;
     border-radius: 100px;
     padding: 9px 16px 9px 11px;
-    color: #ffffff !important;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.82), 0 0 24px rgba(0, 212, 255, 0.32);
+    color: #4A5F82 !important;
+    box-shadow: 0 12px 32px rgba(74, 95, 130, 0.25);
     cursor: pointer;
     align-items: center;
     gap: 10px;
@@ -1701,14 +1703,14 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1.5px solid #00d4ff;
+    border: 1.5px solid #4A5F82;
   }
   #spcu-member-ai-drawer {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: rgba(4, 13, 26, 0.92);
+    background: rgba(232, 240, 251, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     flex-direction: column;
@@ -1717,20 +1719,21 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     display: flex;
   }
   .spcu-mdrawer-head {
-    background: linear-gradient(90deg, #040d1a 0%, #061c3c 50%, #040d1a 100%);
-    border-bottom: 2px solid #ffc107;
+    background: #E8F0FB;
+    border-bottom: 2px solid #4A5F82;
     padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
+    color: #4A5F82;
   }
   .spcu-mdrawer-frame {
     flex: 1;
     width: 100%;
     border: none;
-    background: #040d1a;
+    background: #E8F0FB;
   }
   @media (max-width: 720px) {
     .spcu-mbar-inner {
@@ -1739,6 +1742,7 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
       gap: 6px;
     }
     .spcu-mbar-tabs {
+      width: 100% !important;
       overflow-x: auto;
       flex-wrap: nowrap;
       padding-bottom: 3px;
@@ -1762,12 +1766,12 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     <div class="spcu-mbar-brand">
       <img src="https://spcuniversity.com/brand-kit/images/icon-atlas.png" alt="SPCU">
       <div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:0.16em;color:#ffc107;text-transform:uppercase;font-weight:800">🔒 ACTIVE MEMBER AI SUITE · BUILT INTO MEMBER AREA</div>
-        <div style="font-size:12.5px;color:#ffffff">TrustGPT OS · 6-Model Legal Council · 167 Tutors · Book Maker &amp; 6 Textbooks</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:0.16em;color:#4A5F82;text-transform:uppercase;font-weight:800">🔒 ACTIVE MEMBER AI SUITE · BUILT INTO MEMBER AREA</div>
+        <div style="font-size:12.5px;color:#2c3e5e;font-weight:700">TrustGPT OS · 6-Model Legal Council · 167 Tutors · Book Maker &amp; 6 Textbooks</div>
       </div>
     </div>
     <div class="spcu-mbar-tabs">
-      <a class="spcu-mbar-btn" href="https://member.spcuniversity.com/dashboard" onclick="window.closeSpcuMemberWorkspace && window.closeSpcuMemberWorkspace()" style="border-color:#10b981;color:#a7f3d0 !important">🏛️ Member Dashboard &amp; Boards</a>
+      <a class="spcu-mbar-btn" href="https://member.spcuniversity.com/dashboard" onclick="window.closeSpcuMemberWorkspace && window.closeSpcuMemberWorkspace()" style="border-color:#4A5F82;color:#4A5F82 !important">🏛️ Member Dashboard &amp; Boards</a>
       <a class="spcu-mbar-btn" href="https://member.spcuniversity.com/repurchase" onclick="window.closeSpcuMemberWorkspace && window.closeSpcuMemberWorkspace()">🛒 Repurchase Store</a>
       <button type="button" class="spcu-mbar-btn gold" onclick="window.openSpcuMemberWorkspace('chat')">🧠 TrustGPT &amp; 6-Model Council</button>
       <button type="button" class="spcu-mbar-btn" onclick="window.openSpcuMemberWorkspace('tutors')">🎓 167 AI Lesson Tutors</button>
@@ -1783,8 +1787,8 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
 <div id="spcu-member-ai-fab" onclick="window.openSpcuMemberWorkspace('chat')" role="button" tabindex="0">
   <img src="https://spcuniversity.com/brand-kit/images/icon-atlas.png" alt="TrustGPT">
   <div>
-    <div style="font-size:9px;letter-spacing:0.14em;color:#ffc107;font-weight:800;text-transform:uppercase">MEMBER AREA AI &amp; 167 TUTORS</div>
-    <div style="font-size:12.5px;font-weight:800;color:#ffffff">Launch TrustGPT &amp; Lesson Tutors</div>
+    <div style="font-size:9px;letter-spacing:0.14em;color:#4A5F82;font-weight:800;text-transform:uppercase">MEMBER AREA AI &amp; 167 TUTORS</div>
+    <div style="font-size:12.5px;font-weight:800;color:#2c3e5e">Launch TrustGPT &amp; Lesson Tutors</div>
   </div>
 </div>
 
@@ -1793,8 +1797,8 @@ const MEMBER_AREA_BUILT_IN_AI_SUITE_INJECTION = `
     <div style="display:flex;align-items:center;gap:10px">
       <img src="https://spcuniversity.com/brand-kit/images/logo-compact.png" alt="SPC University" style="height:34px;width:auto">
       <div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:9.5px;letter-spacing:0.15em;color:#ffc107;font-weight:800;text-transform:uppercase">SPC UNIVERSITY MEMBER AREA · EMBEDDED TRUSTGPT &amp; TUTOR SUITE</div>
-        <div id="spcu-mdrawer-title" style="font-family:'Cinzel',serif;font-size:14px;color:#ffffff;font-weight:800">TrustGPT, 6-Model Legal Council &amp; 167 AI Lesson Tutors</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:9.5px;letter-spacing:0.15em;color:#4A5F82;font-weight:800;text-transform:uppercase">SPC UNIVERSITY MEMBER AREA · EMBEDDED TRUSTGPT &amp; TUTOR SUITE</div>
+        <div id="spcu-mdrawer-title" style="font-family:'Cinzel',serif;font-size:14px;color:#2c3e5e;font-weight:800">TrustGPT, 6-Model Legal Council &amp; 167 AI Lesson Tutors</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
