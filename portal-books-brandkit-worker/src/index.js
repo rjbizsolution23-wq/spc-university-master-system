@@ -143,10 +143,8 @@ function buildMemberOnlyGatePage(requestedPath) {
   body {
     min-height: 100vh;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(900px 460px at 80% 10%, rgba(0, 132, 209, 0.35), transparent 68%),
-                radial-gradient(700px 380px at 12% 95%, rgba(200, 150, 62, 0.22), transparent 70%),
-                linear-gradient(160deg, #061c3c 0%, #040d1a 75%);
-    color: #e8eef5;
+    background: #E8F0FB;
+    color: #4A5F82;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -155,11 +153,12 @@ function buildMemberOnlyGatePage(requestedPath) {
   .gate-card {
     max-width: 580px;
     width: 100%;
-    background: linear-gradient(180deg, rgba(10, 37, 68, 0.96) 0%, rgba(4, 13, 26, 0.98) 100%);
-    border: 2px solid #ffc107;
+    background: #ffffff;
+    border: 1.5px solid #c5d6ee;
+    border-top: 4px solid #4A5F82;
     border-radius: 18px;
     padding: 32px 26px;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 20px 52px rgba(74, 95, 130, 0.16);
   }
   .overline {
     font-family: 'Space Grotesk', sans-serif;
@@ -167,15 +166,15 @@ function buildMemberOnlyGatePage(requestedPath) {
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #00d4ff;
+    color: #4A5F82;
   }
   .badge-lock {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 193, 7, 0.16);
-    border: 1px solid #ffc107;
-    color: #ffc107;
+    background: #E8F0FB;
+    border: 1px solid #c5d6ee;
+    color: #2c3e5e;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 11px;
     font-weight: 800;
@@ -187,13 +186,13 @@ function buildMemberOnlyGatePage(requestedPath) {
   h1 {
     font-family: 'Cinzel', serif;
     font-size: clamp(21px, 3.2vw, 27px);
-    color: #ffffff;
+    color: #2c3e5e;
     line-height: 1.26;
     margin-bottom: 10px;
     text-transform: uppercase;
   }
   p {
-    color: #9fb0c2;
+    color: #4A5F82;
     font-size: 13.5px;
     line-height: 1.6;
     margin-bottom: 18px;
@@ -201,13 +200,16 @@ function buildMemberOnlyGatePage(requestedPath) {
   .inp {
     width: 100%;
     padding: 12px 14px;
-    background: rgba(4, 13, 26, 0.92);
-    border: 1px solid rgba(0, 212, 255, 0.45);
+    background: #ffffff;
+    border: 1.5px solid #c5d6ee;
     border-radius: 10px;
-    color: #ffffff;
+    color: #4A5F82;
     font-size: 16px;
     margin-bottom: 10px;
     outline: none;
+  }
+  .inp:focus {
+    border-color: #4A5F82;
   }
   .btn-gold {
     display: inline-flex;
@@ -215,9 +217,9 @@ function buildMemberOnlyGatePage(requestedPath) {
     justify-content: center;
     gap: 8px;
     width: 100%;
-    background: linear-gradient(135deg, #ffd24d 0%, #ffc107 55%, #c8963e 100%);
-    color: #040d1a;
-    border: 1px solid #ffe082;
+    background: #4A5F82;
+    color: #ffffff;
+    border: 1px solid #4A5F82;
     border-radius: 100px;
     padding: 12px 18px;
     font-family: 'Space Grotesk', sans-serif;
@@ -229,15 +231,18 @@ function buildMemberOnlyGatePage(requestedPath) {
     cursor: pointer;
     margin-bottom: 10px;
   }
+  .btn-gold:hover {
+    background: #364866;
+  }
   .btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     flex: 1;
-    background: rgba(10, 37, 68, 0.85);
-    color: #e8eef5;
-    border: 1px solid rgba(0, 212, 255, 0.45);
+    background: #E8F0FB;
+    color: #4A5F82;
+    border: 1px solid #c5d6ee;
     border-radius: 100px;
     padding: 10px 14px;
     font-family: 'Space Grotesk', sans-serif;
@@ -247,15 +252,20 @@ function buildMemberOnlyGatePage(requestedPath) {
     text-decoration: none;
     text-align: center;
   }
+  .btn-ghost:hover {
+    background: #dbe7f9;
+    border-color: #4A5F82;
+    color: #2c3e5e;
+  }
 </style>
 </head>
 <body>
   <div class="gate-card">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
-      <img src="https://spcuniversity.com/brand-kit/images/logo-compact.png" alt="SPC University" style="height:52px;width:auto;filter:drop-shadow(0 4px 14px rgba(0,212,255,0.35))">
+      <img src="https://spcuniversity.com/brand-kit/images/logo-compact.png" alt="SPC University" style="height:52px;width:auto">
       <div>
         <div class="overline">SPC UNIVERSITY · SCHOOL OF PRIVATE CIVICS</div>
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;color:#ffc107;font-weight:700;letter-spacing:0.12em">LAW • COMMERCE • EMPOWERMENT</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;color:#2c3e5e;font-weight:700;letter-spacing:0.12em">LAW • COMMERCE • EMPOWERMENT</div>
       </div>
     </div>
 
@@ -265,11 +275,11 @@ function buildMemberOnlyGatePage(requestedPath) {
       The <strong>6 Unabridged SPC University Flagship Textbooks ($297 to $1,997)</strong> and private trust instruments are strictly reserved for <strong>Enrolled SPC University Members and Verified Buyers</strong> and are not publicly accessible.
     </p>
 
-    <div style="background:rgba(4,13,26,0.85);border:1px solid rgba(0,212,255,0.32);border-radius:12px;padding:16px;margin-bottom:16px">
-      <div class="overline" style="color:#ffc107;margin-bottom:8px">Unlock with Member Email / Password or Member Voucher Code</div>
+    <div style="background:#E8F0FB;border:1px solid #c5d6ee;border-radius:12px;padding:16px;margin-bottom:16px">
+      <div class="overline" style="color:#2c3e5e;margin-bottom:8px">Unlock with Member Email / Password or Member Voucher Code</div>
       <input id="gateEmailOrCode" class="inp" type="text" placeholder="Enrolled Member Email or Member Access Code">
       <input id="gatePassword" class="inp" type="password" placeholder="Member Password (leave blank if using an Access Code)">
-      <div id="gateErr" style="color:#ff808b;font-size:12.5px;min-height:18px;margin-bottom:8px"></div>
+      <div id="gateErr" style="color:#b91c1c;font-size:12.5px;min-height:18px;margin-bottom:8px"></div>
       <button type="button" id="gateBtn" class="btn-gold" onclick="unlockMemberVault()">🔐 Verify Member Access &amp; Unlock Publication →</button>
     </div>
 
@@ -1998,8 +2008,10 @@ export default {
 
     // 1. Public Brand Kit Images & CSS/JS (needed for cover thumbnails & logos on website)
     if (p === "/brand-kit" || p === "/brand-kit/" || p.startsWith("/brand-kit/") || p.startsWith("/brand_assets/") || host.startsWith("brand.")) {
-      if (host.startsWith("brand.") && (p === "/" || p === "")) {
-        return withPublicHeaders(await env.ASSETS.fetch(new Request(new URL("/brand-kit/", request.url), request)));
+      if (host.startsWith("brand.")) {
+        const mappedPath = (p === "/" || p === "") ? "/brand-kit/" : (p.startsWith("/brand-kit/") || p.startsWith("/brand_assets/") ? p : "/brand-kit" + p);
+        const mappedAsset = await env.ASSETS.fetch(new Request(new URL(mappedPath, request.url), request));
+        if (mappedAsset.status === 200) return withPublicHeaders(mappedAsset);
       }
       const targetUrl = (p === "/brand-kit" || p === "/brand-kit/") ? new URL("/brand-kit/", request.url) : url;
       const tryAsset = await env.ASSETS.fetch(new Request(targetUrl, request));

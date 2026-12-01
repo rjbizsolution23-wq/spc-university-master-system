@@ -109,15 +109,76 @@ body.light-mode .card:not(.card-hero) div,
 body.light-mode .card:not(.card-hero) li {
   color: #4A5F82;
 }
-body.light-mode .card-hero,
-body.light-mode .card-hero * {
-  color: #e8eef5;
+body.light-mode .card-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #E8F0FB 100%) !important;
+  border: 1.5px solid #c5d6ee !important;
+  color: #4A5F82 !important;
+  box-shadow: 0 12px 32px rgba(74, 95, 130, 0.12) !important;
 }
-body.light-mode .card-hero h2 {
-  background: linear-gradient(180deg, #ffffff 10%, #e8eef5 52%, #c8d6e5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
+body.light-mode .card-hero::after {
+  opacity: 0.25;
+}
+body.light-mode .card-hero,
+body.light-mode .card-hero p,
+body.light-mode .card-hero div,
+body.light-mode .card-hero span,
+body.light-mode .card-hero strong {
+  color: #4A5F82 !important;
+}
+body.light-mode .card-hero h1,
+body.light-mode .card-hero h2,
+body.light-mode .card-hero h3 {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #2c3e5e !important;
+}
+body.light-mode .card-hero .btn-gold,
+body.light-mode .btn-gold {
+  background: #4A5F82 !important;
+  color: #ffffff !important;
+  border-color: #4A5F82 !important;
+  box-shadow: 0 6px 18px rgba(74, 95, 130, 0.22) !important;
+}
+body.light-mode .card-hero .btn-gold:hover,
+body.light-mode .btn-gold:hover {
+  background: #364866 !important;
+  border-color: #364866 !important;
+  color: #ffffff !important;
+}
+body.light-mode .modal-backdrop {
+  background: rgba(74, 95, 130, 0.45) !important;
+}
+body.light-mode .modal-frame-wrap {
+  background: #ffffff !important;
+  border: 1.5px solid #c5d6ee !important;
+}
+body.light-mode .modal-header {
+  background: #E8F0FB !important;
+  border-bottom: 1.5px solid #c5d6ee !important;
+  color: #2c3e5e !important;
+}
+body.light-mode .book-cover {
+  background: #E8F0FB !important;
+  border-bottom: 1px solid #c5d6ee !important;
+}
+body.light-mode .data-table th {
+  background: #E8F0FB !important;
+  color: #2c3e5e !important;
+  border-bottom: 1.5px solid #4A5F82 !important;
+}
+body.light-mode .data-table td {
+  color: #4A5F82 !important;
+  border-bottom: 1px solid #c5d6ee !important;
+}
+body.light-mode #spcu-voice-player-dock {
+  background: #E8F0FB !important;
+  border: 2px solid #4A5F82 !important;
+  color: #4A5F82 !important;
+  box-shadow: 0 18px 44px rgba(74, 95, 130, 0.25) !important;
+}
+body.light-mode #spcu-voice-player-dock div {
+  color: #2c3e5e !important;
 }
 body.light-mode .auth-wrap {
   background: #E8F0FB;
@@ -2153,21 +2214,20 @@ window.exportFormalDocument = function(title, content, format) {
 <meta charset="utf-8">
 <title>\${esc(title || "SPC University Official Trust & Strategy Document")}</title>
 <style>
-  body { font-family: "Georgia", "Times New Roman", serif; color: #e8eef5; background: #040d1a; max-width: 860px; margin: 28px auto; padding: 38px 48px; line-height: 1.72; border: 1px solid #00d4ff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,0.65); }
-  .doc-header { background: linear-gradient(155deg, #061c3c 0%, #051937 100%); border: 1px solid rgba(0,212,255,0.42); border-bottom: 3px solid #ffc107; border-radius: 12px; padding: 20px 24px; margin-bottom: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  body { font-family: "Georgia", "Times New Roman", serif; color: #4A5F82; background: #E8F0FB; max-width: 860px; margin: 28px auto; padding: 38px 48px; line-height: 1.72; border: 1.5px solid #c5d6ee; border-radius: 14px; box-shadow: 0 16px 40px rgba(74,95,130,0.14); }
+  .doc-header { background: #ffffff; border: 1.5px solid #c5d6ee; border-bottom: 3px solid #4A5F82; border-radius: 12px; padding: 20px 24px; margin-bottom: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .doc-brand-left { display: flex; align-items: center; gap: 14px; }
   .doc-logo { height: 48px; width: auto; object-fit: contain; }
-  .doc-overline { font-family: sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #00d4ff; font-weight: 800; }
-  h1, h2, h3 { color: #ffc107; font-weight: 800; margin-top: 18px; }
-  .doc-body { background: #071932; border: 1px solid rgba(0,212,255,0.25); border-radius: 10px; padding: 26px 30px; color: #e8eef5; font-size: 15px; }
-  .src-chip { display: inline-block; padding: 2px 8px; border-radius: 100px; background: rgba(0,212,255,0.15); border: 1px solid #00d4ff; color: #7ce8ff; font-family: sans-serif; font-size: 11px; font-weight: 700; }
-  .doc-footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid rgba(0,212,255,0.28); font-size: 11px; color: #9fb0c2; font-family: sans-serif; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .doc-overline { font-family: sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #4A5F82; font-weight: 800; }
+  h1, h2, h3 { color: #2c3e5e; font-weight: 800; margin-top: 18px; }
+  .doc-body { background: #ffffff; border: 1px solid #c5d6ee; border-radius: 10px; padding: 26px 30px; color: #4A5F82; font-size: 15px; }
+  .src-chip { display: inline-block; padding: 2px 8px; border-radius: 100px; background: #E8F0FB; border: 1px solid #c5d6ee; color: #4A5F82; font-family: sans-serif; font-size: 11px; font-weight: 700; }
+  .doc-footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid #c5d6ee; font-size: 11px; color: #4A5F82; font-family: sans-serif; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   @media print {
-    body { background: #ffffff; color: #051937; border: 1px solid #051937; box-shadow: none; margin: 0; padding: 20px; }
-    .doc-header { background: #051937 !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .doc-body { background: #ffffff; color: #111318; border: 1px solid #cbd5e1; }
-    h1, h2, h3 { color: #051937; }
-    .doc-header h1 { color: #ffffff !important; }
+    body { background: #ffffff; color: #4A5F82; border: 1px solid #c5d6ee; box-shadow: none; margin: 0; padding: 20px; }
+    .doc-header { background: #E8F0FB !important; color: #2c3e5e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .doc-body { background: #ffffff; color: #4A5F82; border: 1px solid #c5d6ee; }
+    h1, h2, h3 { color: #2c3e5e; }
   }
 </style>
 </head>
@@ -2177,11 +2237,11 @@ window.exportFormalDocument = function(title, content, format) {
       <img class="doc-logo" src="https://spcuniversity.com/brand-kit/images/logo-compact.png" alt="SPC University">
       <div>
         <div class="doc-overline">SPC UNIVERSITY · SCHOOL OF PRIVATE CIVICS · LAW • COMMERCE • EMPOWERMENT</div>
-        <h1 style="margin:4px 0 0;font-size:22px;color:#ffffff">\${esc(title || "Official Strategy & Trust Memorandum")}</h1>
+        <h1 style="margin:4px 0 0;font-size:22px;color:#2c3e5e">\${esc(title || "Official Strategy & Trust Memorandum")}</h1>
       </div>
     </div>
-    <div style="text-align:right;font-family:sans-serif;font-size:11px;color:#c8d6e5">
-      <div style="color:#ffc107;font-weight:700">SPC UNIVERSITY PRESS</div>
+    <div style="text-align:right;font-family:sans-serif;font-size:11px;color:#4A5F82">
+      <div style="color:#2c3e5e;font-weight:700">SPC UNIVERSITY PRESS</div>
       <div>Date: \${new Date().toISOString().slice(0, 10)}</div>
       <div>Record: Unabridged Educational Instrument</div>
     </div>
@@ -4015,23 +4075,23 @@ window.buildFullCompiledBookHTML = function() {
 <meta charset="utf-8">
 <title>\${esc(bk.title)} — SPC University Unabridged Master Edition</title>
 <style>
-  body { margin: 0; font-family: "Georgia", "Times New Roman", serif; background: #040d1a; color: #e8eef5; line-height: 1.78; }
+  body { margin: 0; font-family: "Georgia", "Times New Roman", serif; background: #E8F0FB; color: #4A5F82; line-height: 1.78; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 36px 28px 80px; }
-  .hero { background: linear-gradient(155deg, #061c3c 0%, #040d1a 100%); border: 1px solid rgba(0,212,255,0.45); border-radius: 16px; padding: 34px; margin-bottom: 28px; }
-  .overline { font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #00d4ff; font-weight: 700; }
-  h1 { font-size: 34px; color: #ffffff; margin: 8px 0 10px; text-transform: uppercase; }
-  h2 { font-size: 25px; color: #ffc107; border-bottom: 1px solid rgba(0,212,255,0.3); padding-bottom: 8px; }
+  .hero { background: #ffffff; border: 1.5px solid #c5d6ee; border-top: 4px solid #4A5F82; border-radius: 16px; padding: 34px; margin-bottom: 28px; box-shadow: 0 14px 36px rgba(74,95,130,0.12); }
+  .overline { font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #4A5F82; font-weight: 700; }
+  h1 { font-size: 34px; color: #2c3e5e; margin: 8px 0 10px; text-transform: uppercase; }
+  h2 { font-size: 25px; color: #2c3e5e; border-bottom: 1.5px solid #c5d6ee; padding-bottom: 8px; }
   .cover-grid { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; margin-top: 20px; }
-  .cover-img { width: 100%; border-radius: 10px; border: 1px solid #00d4ff; box-shadow: 0 16px 40px rgba(0,0,0,0.65); }
-  .chapter-card { background: #071932; border: 1px solid rgba(0,212,255,0.28); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; page-break-before: always; }
-  .ch-meta { font-family: sans-serif; font-size: 11px; letter-spacing: 0.16em; color: #00d4ff; font-weight: 700; }
-  .ch-focus { background: rgba(0,212,255,0.08); border-left: 3px solid #ffc107; padding: 10px 14px; margin: 12px 0 18px; font-size: 14px; color: #c8d6e5; }
-  .ch-body { font-size: 16px; color: #e8eef5; }
-  .back-cover { background: #06172e; border: 2px solid #ffc107; border-radius: 16px; padding: 32px; margin-top: 32px; }
+  .cover-img { width: 100%; border-radius: 10px; border: 1px solid #c5d6ee; box-shadow: 0 12px 30px rgba(74,95,130,0.18); }
+  .chapter-card { background: #ffffff; border: 1px solid #c5d6ee; border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; page-break-before: always; box-shadow: 0 8px 24px rgba(74,95,130,0.08); }
+  .ch-meta { font-family: sans-serif; font-size: 11px; letter-spacing: 0.16em; color: #4A5F82; font-weight: 700; }
+  .ch-focus { background: #E8F0FB; border-left: 3px solid #4A5F82; padding: 10px 14px; margin: 12px 0 18px; font-size: 14px; color: #4A5F82; }
+  .ch-body { font-size: 16px; color: #4A5F82; }
+  .back-cover { background: #ffffff; border: 2px solid #4A5F82; border-radius: 16px; padding: 32px; margin-top: 32px; color: #4A5F82; }
   @media print {
-    body { background: #ffffff; color: #111318; }
-    .hero, .chapter-card, .back-cover { background: #ffffff; color: #111318; border: 1px solid #ccc; }
-    h1, h2, .ch-body { color: #111318; }
+    body { background: #ffffff; color: #4A5F82; }
+    .hero, .chapter-card, .back-cover { background: #ffffff; color: #4A5F82; border: 1px solid #c5d6ee; box-shadow: none; }
+    h1, h2 { color: #2c3e5e; }
   }
 </style>
 </head>
