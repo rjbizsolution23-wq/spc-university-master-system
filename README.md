@@ -27,6 +27,13 @@
 ```text
 SPC-UNIVERSITY-MASTER-SYSTEM/
 ├── README.md                                      # Master Repository Overview, Live Links & Quickstart
+├── HAMZA_DEVELOPER_ACCESS_AND_OPERATIONS_GUIDE.md # 🛠️ Dedicated Developer Onboarding, Local Setup & Operations Guide for Hamza
+├── database/                                          # Unified Cloudflare D1 Schemas, Backups & Verification
+│   ├── trustgpt_db_schema.sql                         # Production D1 Schema (users, messages, memories, ledger, etc.)
+│   ├── spcu_master_corpus_schema.sql                  # Corpus D1 Schema (volumes, corpus_chunks, corpus_fts FTS5)
+│   ├── sovereign_factory_ledger_schema.sql            # Content Factory D1 Schema (factory_jobs)
+│   ├── backup_all_databases.sh                        # Automated 1-command snapshot script
+│   └── DATABASE_REGISTRY_AND_SYNC_AUDIT.md            # Full verification matrix & bindings reference
 ├── COMPLETE_SYSTEM_AUDIT_CHANGES_AND_REVERT_GUIDE.md # Full Baseline Audit, Before/After Change Ledger, Mermaid Charts, Revert Handbook & Developer Q&A
 ├── PARTNER_OPERATIONS_AND_INTEGRATION_MANUAL.md   # Complete Step-by-Step Operations, Monetization, API & Integration Guide
 ├── deploy-all.sh                                  # One-Command Production Deployment Script for Both Cloudflare Workers
@@ -104,6 +111,31 @@ SPC-UNIVERSITY-MASTER-SYSTEM/
 
 ### 5. Supreme Book & Guide Maker (`10,000+ to 50,000+ Words`) + 6 Unabridged Flagship Textbooks (`104,519 Words`)
 - Generates brand-new 10-chapter books (`15,000+`, `25,000+`, or `50,000+ words`) from any topic or URL with front/back covers, Amazon KDP / Apple Books SEO metadata, `[S#]` citations, and 1-click exports to **PDF, Word (`.DOC`), Ebook (`.EPUB`), Kindle (`.MOBI`), and Standalone HTML**.
+
+---
+
+## 🛠️ Developer Guide for Hamza & Web Engineering Team
+
+If you are Hamza or part of the web development team working on WordPress or the Member Back-Office, start here:
+- **Comprehensive Developer Guide**: [**`HAMZA_DEVELOPER_ACCESS_AND_OPERATIONS_GUIDE.md`**](./HAMZA_DEVELOPER_ACCESS_AND_OPERATIONS_GUIDE.md)
+- **Direct 1-Click ZIP Download**: [Download Latest main.zip](https://github.com/rjbizsolution23-wq/spc-university-master-system/archive/refs/heads/main.zip)
+- **Database & Cloudflare Bindings Registry**: [**`database/DATABASE_REGISTRY_AND_SYNC_AUDIT.md`**](./database/DATABASE_REGISTRY_AND_SYNC_AUDIT.md)
+
+### Key Developer Commands:
+```bash
+# 1. Clone repository
+git clone https://github.com/rjbizsolution23-wq/spc-university-master-system.git
+cd spc-university-master-system
+
+# 2. Run TrustGPT locally against remote Cloudflare D1 / Vectorize
+cd trustgpt-saas && wrangler dev --remote
+
+# 3. Deploy all updates to production in 1 command
+bash deploy-all.sh
+
+# 4. Run automated database backup
+bash database/backup_all_databases.sh
+```
 
 ---
 
